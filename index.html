@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Safety Advent Calendar · Earth is our home 3</title>
+<style>
+:root{color-scheme:light;--navy:#102d35;--forest:#123e35;--cream:#fff9eb;--muted:#4a635c;--gold:#f5ca72}
+*{box-sizing:border-box}
+body{margin:0;background:#f5efe1;color:var(--navy);font:1rem/1.55 system-ui,sans-serif}
+button,select{font:inherit}
+a{color:#175b4b;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #bb5817;outline-offset:4px}
+.shell{width:min(1720px,calc(100% - clamp(24px,4vw,72px)));margin:auto}
+header{background:#fffdf6;border:2px solid #39774f}
+.brand{min-height:142px;display:flex;align-items:center;gap:clamp(16px,2.8vw,42px);padding:16px 0}
+.logo-twin{width:clamp(145px,19vw,230px);height:auto;flex-shrink:0}
+.logo-project{width:108px;height:108px;flex-shrink:0;object-fit:contain;background:white;border-radius:12px}
+.brand-title{color:var(--forest);font:700 clamp(1.7rem,3.2vw,2.7rem)/1.1 Georgia,serif;margin:0}
+.brand-title span{display:block;font:650 1.02rem/1.4 system-ui,sans-serif;color:var(--muted);margin-top:4px}
+.language{margin-inline-start:auto;display:grid;gap:2px;color:var(--muted);font-size:.78rem;font-weight:700}
+select{min-height:44px;background:white;color:var(--navy);border:1px solid #a4b6a8;border-radius:9px;padding:7px;max-width:100%}
+.hero{background:radial-gradient(ellipse at 86% 7%,#356649 0%,transparent 49%),linear-gradient(124deg,#0d322e,#16453c);color:var(--cream);padding:clamp(27px,5vw,65px) 0 36px}
+.hero h1{font:700 clamp(2.45rem,6vw,5rem)/.99 Georgia,serif;letter-spacing:-.04em;max-width:18ch;margin:0 0 18px}
+.hero p{margin:0;max-width:63ch;color:#f1e8d3}
+.hero :is(#heading,#intro){
+  max-width:none;
+  white-space:nowrap;
+}
+@media(max-width:620px){
+  .hero #intro{white-space:normal;font-size:clamp(.94rem,3.6vw,1.05rem);line-height:1.45;text-wrap:balance}
+}
+.hero .intro-source{margin-top:6px;max-width:none}
+.hero .date{color:#ffe0a0;font-weight:800;letter-spacing:.08em;font-size:clamp(1.2rem,2.45vw,2rem);margin-bottom:12px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:min(100%,960px);gap:clamp(4px,1vw,10px);margin:24px auto 0}
+.door{--tile:#f9e6b2;position:relative;isolation:isolate;min-height:99px;padding:9px;text-align:center;color:#15332e;background:var(--tile);border:1px solid #ffffff65;border-radius:14px;cursor:pointer;overflow:hidden;transition:transform .18s,box-shadow .18s;box-shadow:0 5px 14px #081a2452;display:grid;grid-template-rows:repeat(3,auto);align-content:center;justify-items:center;row-gap:4px}
+.door:before{content:'';position:absolute;z-index:-1;inset:5px;border:1px solid #14362c2e;border-radius:10px;pointer-events:none}
+.door:nth-child(4n+2){--tile:#d6ecd3}.door:nth-child(4n+3){--tile:#f3d2c6}.door:nth-child(4n+4){--tile:#d3e7ed}
+.door:hover{transform:translateY(-3px);box-shadow:0 8px 20px #081a2466}
+.door strong{font:700 1.65rem/1 Georgia,serif}
+.door .symbol{display:block;text-align:center;font-size:1.72rem;line-height:1.2}
+.door .type{font-size:.8rem;font-weight:750;line-height:1.15;overflow-wrap:anywhere}
+.seen{position:absolute;top:10px;right:12px;font-weight:900}
+.hero .progress{margin-top:17px;max-width:none;text-align:center;font-size:.9rem}
+.campaign{margin:28px auto;padding:clamp(20px,4vw,42px);background:#fffdf6;border:2px solid #39774f;border-radius:18px}
+.campaign h2{font:700 clamp(1.6rem,3vw,2.25rem)/1.1 Georgia,serif;margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px 24px}
+footer{text-align:center;color:#455852;padding:0 0 28px;font-size:.88rem}
+dialog{width:min(570px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:1px solid #d9c9a3;border-radius:20px;color:var(--navy);background:#fff9eb;padding:0;box-shadow:0 15px 65px #051e2080}
+dialog::backdrop{background:#071e24bb}
+.modal{padding:clamp(19px,5vw,37px)}
+.modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal-top p{margin:0;font-size:.85rem;font-weight:800;color:#365b50}
+.modal h2{font:700 clamp(1.65rem,5vw,2.45rem)/1.08 Georgia,serif;margin:10px 0}
+.modal .big{font-size:3rem;line-height:1.2;margin-top:12px}
+.modal .answer{font-size:clamp(1.06rem,1rem + .25vw,1.2rem);margin:14px 0 20px}
+.modal a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.controls{display:flex;justify-content:space-between;gap:9px;margin-top:23px;flex-wrap:wrap}
+.controls button,.close{min-height:48px;border:1px solid #a9b9ac;border-radius:9px;background:#edf3e9;color:#17392f;padding:8px 12px;cursor:pointer}
+.close{font-size:1.5rem;line-height:1;min-width:48px}
+.controls button:disabled{opacity:.48;cursor:default}
+@media(max-width:620px){.shell{width:calc(100% - 24px)}.brand{display:grid;grid-template-columns:1fr auto;column-gap:14px;row-gap:12px;justify-items:center;max-width:400px}.logo-twin{width:clamp(148px,42vw,198px);max-width:100%}.logo-project{width:80px;height:80px}.brand-title{grid-column:1/-1;font-size:clamp(1.75rem,6.3vw,2.35rem);text-align:center}.language{grid-column:1/-1;justify-self:center;margin:0;display:flex;align-items:center;gap:7px}.grid{margin-top:18px}.door{padding:6px;min-height:65px;border-radius:9px;grid-template-rows:repeat(2,auto)}.door:before{inset:3px;border-radius:6px}.door strong{font-size:1.09rem}.door .symbol{font-size:1.24rem}.door .type{display:none}.seen{top:3px;right:5px;font-size:.75rem}}
+@media(max-width:420px){
+  .door{padding:5px}
+  .controls button{flex:1 1 90px}
+}
+@media(max-width:620px){
+  dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain}
+  .modal h2,.modal-top p{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+.quiz-link{display:flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;min-height:44px;margin:12px auto 0;text-align:center;padding:8px 16px;border-radius:9px;background:#f5ca72;color:#16372d;font-weight:800;text-decoration:none}
+.activity-row{margin:28px auto}
+.activity-row > .campaign{min-width:0;margin:0;padding:clamp(18px,2.5vw,32px)}
+.activity-row > .quiz{width:min(100%,1060px);margin-inline:auto;scroll-margin-top:16px;text-align:center}
+.quiz-return{min-height:44px;margin-bottom:10px;border:1px solid #7c9987;border-radius:9px;background:#edf3e9;color:#123e35;padding:7px 13px;cursor:pointer}
+#quizReset{margin:14px 0 0}
+.quiz-reset-panel{max-width:580px;margin:14px auto;padding:12px;border:1px solid #7c9987;border-radius:9px;background:#edf3e9}
+.quiz-reset-panel p{margin:0 0 10px}
+.quiz-reset-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.quiz-reset-actions .quiz-return{margin:0}
+.quiz-progress,.quiz-day{color:#315e4d;font-weight:750}
+.quiz h3{font-size:clamp(1.2rem,2.5vw,1.65rem);line-height:1.22;max-width:70ch;margin-inline:auto}
+.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:1060px;margin-inline:auto}
+.quiz-options label{display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:9px 13px;border:1px solid #7c9987;border-radius:9px;background:#edf3e9;cursor:pointer;overflow-wrap:anywhere}
+.quiz-options label:has(input:checked){border-color:#123e35;box-shadow:inset 0 0 0 1px #123e35;background:#dbeadc}
+.quiz-options input{flex:none;width:1.1rem;height:1.1rem;accent-color:#123e35}
+.quiz-options label:has(input:focus-visible){outline:3px solid #bb5817;outline-offset:2px}
+.quiz-action{min-height:48px;border:0;border-radius:9px;padding:9px 17px;color:#fff;background:#123e35;font-weight:750;cursor:pointer}
+.quiz-action:disabled{background:#52665f;cursor:default}
+#quizFeedback{min-height:1.5em;font-weight:750}
+#certificate label{display:block;font-weight:700;margin-bottom:4px}
+#certificate input{display:block;width:min(100%,410px);min-height:48px;border:1px solid #7c9987;border-radius:8px;margin:0 auto 12px;padding:8px 12px;text-align:center;font:inherit;color:inherit}
+@media(max-width:620px){.quiz-options{grid-template-columns:minmax(0,1fr)}}
+#certificateResult{margin-top:16px}
+#certificatePreview{display:block;width:min(100%,760px);height:auto;margin-inline:auto;border:1px solid #7c9987}
+.certificate-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.certificate-actions a{display:inline-flex;align-items:center;text-decoration:none}
+@page{size:A4 landscape;margin:0}
+@media print{
+  body:has(#foodQuiz:not([hidden]) #certificateResult:not([hidden])){margin:0;background:#fff}
+  body:has(#foodQuiz:not([hidden]) #certificateResult:not([hidden])) > :not(main),
+  body:has(#foodQuiz:not([hidden]) #certificateResult:not([hidden])) main > :not(.activity-row),
+  body:has(#foodQuiz:not([hidden]) #certificateResult:not([hidden])) .activity-row > :not(#foodQuiz),
+  body:has(#foodQuiz:not([hidden]) #certificateResult:not([hidden])) #foodQuiz > :not(#certificate),
+  body:has(#foodQuiz:not([hidden]) #certificateResult:not([hidden])) #certificate > :not(#certificateResult),
+  body:has(#foodQuiz:not([hidden]) #certificateResult:not([hidden])) .certificate-actions{display:none!important}
+  body:has(#foodQuiz:not([hidden]) #certificateResult:not([hidden])) #foodQuiz,
+  body:has(#foodQuiz:not([hidden]) #certificateResult:not([hidden])) #certificateResult{width:100%;max-width:none;padding:0;margin:0;border:0}
+  body:has(#foodQuiz:not([hidden]) #certificateResult:not([hidden])) .activity-row{display:block;width:100%;max-width:none;margin:0}
+  #certificatePreview{width:100%;height:auto;border:0;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="shell brand">
+<img class="logo-twin" src="data:image/webp;base64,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" alt="eTwinning" width="230">
+<img class="logo-project" src="data:image/webp;base64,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" alt="Earth is our home 3" width="108" height="108">
+<p class="brand-title">Earth is our home 3 <span>(2026-2027)</span></p>
+<label class="language"><span id="languageLabel"></span><select id="language"><option value="en" lang="en">English</option><option value="ro" lang="ro">Română</option><option value="hr" lang="hr">Hrvatski</option><option value="pt" lang="pt">Português</option><option value="el" lang="el">Ελληνικά</option></select></label>
+</div></header>
+<main>
+<section class="hero" id="calendarView" aria-labelledby="heading"><div class="shell">
+<p class="date" id="date"></p><h1 id="heading"></h1><p id="intro"></p><p class="intro-source" id="introSource"></p><p class="intro-source" id="introQuiz"></p>
+<div class="grid" id="grid"></div><p class="progress" id="progress" aria-live="polite"></p><a class="quiz-link" id="quizLink" href="#foodQuiz"></a>
+</div></section>
+<div class="shell activity-row">
+<section class="campaign quiz" id="foodQuiz" aria-labelledby="quizTitle" hidden>
+  <button type="button" class="quiz-return" id="quizReturn"></button>
+  <h2 id="quizTitle" tabindex="-1"></h2>
+  <p id="quizIntro"></p>
+  <p class="quiz-progress" id="quizProgress" aria-live="polite"></p>
+  <button class="quiz-action" id="quizStart" type="button"></button>
+  <div id="quizQuestion" hidden>
+    <p class="quiz-day" id="quizDay"></p>
+    <h3 id="quizPrompt" tabindex="-1"></h3>
+    <div class="quiz-options" id="quizOptions" role="radiogroup" aria-labelledby="quizPrompt"></div>
+    <p id="quizFeedback" role="status"></p>
+    <button class="quiz-action" id="quizCheck" type="button"></button>
+    <button class="quiz-action" id="quizNext" type="button" hidden></button>
+  </div>
+  <form id="certificate" hidden>
+    <p id="quizSuccess"></p>
+    <label for="certificateName" id="certificateLabel"></label>
+    <input id="certificateName" type="text" maxlength="100" required autocomplete="name">
+    <button class="quiz-action" id="certificateDownload" type="submit"></button>
+    <p id="certificateError" role="status"></p>
+    <div id="certificateResult" hidden>
+      <img id="certificatePreview" alt="Certificate of Achievement" lang="en" width="1754" height="1240">
+      <div class="certificate-actions">
+        <a id="certificatePdfLink" class="quiz-action" download="Food_Safety_Certificate.pdf"></a>
+        <button id="certificatePrint" class="quiz-action" type="button"></button>
+      </div>
+    </div>
+  </form>
+  <button class="quiz-return" id="quizReset" type="button" aria-controls="quizResetPanel" aria-expanded="false" hidden></button>
+  <div class="quiz-reset-panel" id="quizResetPanel" role="group" aria-labelledby="quizResetPrompt" hidden>
+    <p id="quizResetPrompt"></p>
+    <div class="quiz-reset-actions">
+      <button class="quiz-return" id="quizResetCancel" type="button"></button>
+      <button class="quiz-action" id="quizResetConfirm" type="button"></button>
+    </div>
+  </div>
+</section>
+<section class="campaign" id="campaignView" aria-labelledby="campaignHeading">
+<h2 id="campaignHeading"></h2><p id="campaignText"></p>
+<div class="links"><a id="overview" href="https://food.ec.europa.eu/food-safety/campaign-2026/campaign-overview_en" target="_blank" rel="noopener"></a><a id="resources" href="https://food.ec.europa.eu/food-safety/campaign-2026/campaign-resources_en" target="_blank" rel="noopener"></a></div>
+</section>
+</div>
+</main>
+<footer class="shell" id="credit"></footer>
+<dialog aria-labelledby="question">
+<div class="modal"><div class="modal-top"><p id="dayLabel"></p><button class="close" id="close" type="button" autofocus>×</button></div>
+<div class="big" id="symbol" aria-hidden="true"></div><h2 id="question"></h2><p class="answer" id="answer"></p>
+<a id="source" target="_blank" rel="noopener"></a>
+<div class="controls"><button id="previous" type="button"></button><button id="next" type="button"></button></div></div>
+</dialog>
+<script>
+const days = [[["Why is “milk” in bold?", "Allergens such as milk are highlighted in the ingredient list so people with allergies can find them quickly."], ["De ce scrie „lapte” cu litere îngroșate?", "Alergenii, cum ar fi laptele, sunt evidențiați în lista ingredientelor. Astfel, persoanele cu alergii îi pot găsi mai repede."], ["Zašto je riječ „mlijeko” podebljana?", "Alergeni poput mlijeka istaknuti su na popisu sastojaka kako bi ih osobe s alergijama lakše pronašle."], ["Porque aparece «leite» a negrito?", "Os alergénios, como o leite, são destacados na lista de ingredientes para que as pessoas com alergias os encontrem facilmente."], ["Γιατί η λέξη «γάλα» είναι με έντονα γράμματα;", "Τα αλλεργιογόνα, όπως το γάλα, ξεχωρίζουν στον κατάλογο συστατικών, ώστε τα άτομα με αλλεργίες να τα βρίσκουν εύκολα."]], [["Do all additives give food colour?", "Myth! Colourings add colour, thickeners change texture and preservatives help food keep for longer."], ["Toți aditivii colorează mâncarea?", "Mit! Coloranții dau culoare, agenții de îngroșare schimbă textura, iar conservanții ajută alimentele să se păstreze mai mult."], ["Daju li svi aditivi hrani boju?", "Mit! Bojila daju boju, zgušnjivači mijenjaju teksturu, a konzervansi pomažu da hrana dulje traje."], ["Todos os aditivos dão cor aos alimentos?", "Mito! Os corantes dão cor, os espessantes alteram a textura e os conservantes ajudam a conservar os alimentos durante mais tempo."], ["Δίνουν όλα τα πρόσθετα χρώμα στα τρόφιμα;", "Μύθος! Οι χρωστικές δίνουν χρώμα, τα πηκτικά αλλάζουν την υφή και τα συντηρητικά βοηθούν τα τρόφιμα να διατηρούνται περισσότερο."]], [["Find the first ingredient", "Pick a cereal box. The first ingredient is generally the one used in the largest amount by weight."], ["Găsește primul ingredient", "Alege o cutie de cereale. Primul ingredient este, în general, cel folosit în cantitatea cea mai mare, după greutate."], ["Pronađi prvi sastojak", "Uzmi kutiju žitarica. Prvi je sastojak obično onaj kojeg je prema masi upotrijebljeno najviše."], ["Encontra o primeiro ingrediente", "Escolhe uma caixa de cereais. O primeiro ingrediente é geralmente o que foi usado em maior quantidade, em peso."], ["Βρες το πρώτο συστατικό", "Διάλεξε ένα κουτί δημητριακών. Πρώτο γράφεται συνήθως το συστατικό που χρησιμοποιήθηκε σε μεγαλύτερη ποσότητα κατά βάρος."]], [["What do a jar and a lunchbox have in common?", "Glass, metal, paper and plastic must follow safety rules when they are made to come into contact with food."], ["Ce au în comun un borcan și o cutie de prânz?", "Sticla, metalul, hârtia și plasticul trebuie să respecte reguli de siguranță dacă sunt destinate contactului cu alimentele."], ["Što je zajedničko staklenci i kutiji za užinu?", "Staklo, metal, papir i plastika moraju poštovati pravila sigurnosti ako su namijenjeni dodiru s hranom."], ["O que têm em comum um frasco e uma lancheira?", "O vidro, o metal, o papel e o plástico têm de cumprir regras de segurança quando se destinam a entrar em contacto com alimentos."], ["Τι κοινό έχουν ένα βάζο και ένα δοχείο φαγητού;", "Το γυαλί, το μέταλλο, το χαρτί και το πλαστικό πρέπει να τηρούν κανόνες ασφάλειας όταν προορίζονται για επαφή με τρόφιμα."]], [["What happens before the bakery opens?", "Bakeries keep work areas clean, use safe water and ingredients, and train staff in food hygiene."], ["Ce se întâmplă înainte de deschiderea brutăriei?", "Brutăriile păstrează curate spațiile de lucru, folosesc apă și ingrediente sigure și își instruiesc personalul în privința igienei."], ["Što se događa prije otvaranja pekarnice?", "Pekarnice održavaju radne prostore čistima, koriste sigurnu vodu i sastojke te osposobljavaju osoblje za higijenu hrane."], ["O que acontece antes de a padaria abrir?", "As padarias mantêm as áreas de trabalho limpas, usam água e ingredientes seguros e dão formação em higiene alimentar aos trabalhadores."], ["Τι γίνεται πριν ανοίξει ο φούρνος;", "Τα αρτοποιεία κρατούν καθαρούς τους χώρους εργασίας, χρησιμοποιούν ασφαλές νερό και συστατικά και εκπαιδεύουν το προσωπικό στην υγιεινή."]], [["Which date is about safety?", "“Use by” is about safety. “Best before” is about quality, such as taste or texture."], ["Care dată ține de siguranță?", "„A se consuma până la…” se referă la siguranță. „A se consuma de preferință înainte de…” se referă la calitate, de exemplu la gust sau textură."], ["Koji se datum odnosi na sigurnost?", "„Upotrijebiti do” odnosi se na sigurnost. „Najbolje upotrijebiti do” odnosi se na kvalitetu, primjerice na okus ili teksturu."], ["Que data diz respeito à segurança?", "«Consumir até» refere-se à segurança. «Consumir de preferência antes de» refere-se à qualidade, como o sabor ou a textura."], ["Ποια ημερομηνία αφορά την ασφάλεια;", "Η ένδειξη «ανάλωση έως» αφορά την ασφάλεια. Η ένδειξη «ανάλωση κατά προτίμηση πριν από» αφορά την ποιότητα, όπως τη γεύση ή την υφή."]], [["What does “may contain nuts” mean?", "Small traces of nuts, such as hazelnuts or walnuts, might get into a food by accident during production."], ["Ce înseamnă „poate conține fructe cu coajă lemnoasă”?", "În timpul fabricării, în produs ar putea ajunge accidental urme de alune de pădure, nuci sau alte fructe cu coajă lemnoasă."], ["Što znači „može sadržavati orašaste plodove”?", "Tijekom proizvodnje u hranu mogu slučajno dospjeti tragovi orašastih plodova, poput lješnjaka ili oraha."], ["O que significa «pode conter frutos de casca rija»?", "Durante a produção podem entrar acidentalmente no alimento vestígios de frutos de casca rija, como avelãs ou nozes."], ["Τι σημαίνει «μπορεί να περιέχει ξηρούς καρπούς»;", "Κατά την παραγωγή μπορεί να βρεθούν κατά λάθος στο τρόφιμο ίχνη ξηρών καρπών, όπως φουντουκιών ή καρυδιών."]], [["Does it matter what farm animals eat?", "Yes. A problem in animal feed can affect other parts of the food chain, so animal feed is checked too."], ["Contează ce mănâncă animalele de la fermă?", "Da. O problemă în hrana animalelor poate avea urmări mai departe în lanțul alimentar. De aceea sunt verificate și furajele."], ["Je li važno što jedu životinje na farmi?", "Da. Problem u hrani za životinje može utjecati na ostatak prehrambenog lanca. Zato se provjerava i hrana za životinje."], ["Importa o que comem os animais da quinta?", "Sim. Um problema na alimentação dos animais pode afetar outras partes da cadeia alimentar. Por isso, os alimentos para animais também são controlados."], ["Έχει σημασία τι τρώνε τα ζώα στο αγρόκτημα;", "Ναι. Ένα πρόβλημα στη ζωοτροφή μπορεί να επηρεάσει την υπόλοιπη τροφική αλυσίδα. Γι’ αυτό ελέγχονται και οι ζωοτροφές."]], [["Are contaminants added on purpose?", "Myth! Some can reach food from air, water or soil. Others can form during processing or cooking."], ["Contaminanții sunt adăugați intenționat?", "Mit! Unele substanțe pot ajunge în alimente din aer, apă sau sol. Altele se pot forma în timpul procesării sau al gătirii."], ["Dodaju li se kontaminanti namjerno?", "Mit! Neki mogu dospjeti u hranu iz zraka, vode ili tla. Drugi mogu nastati tijekom prerade ili kuhanja."], ["Os contaminantes são acrescentados de propósito?", "Mito! Alguns podem chegar aos alimentos através do ar, da água ou do solo. Outros podem formar-se durante a transformação ou a confeção."], ["Προστίθενται σκόπιμα οι επιμολυντές;", "Μύθος! Μερικές ουσίες φτάνουν στα τρόφιμα από τον αέρα, το νερό ή το έδαφος. Άλλες μπορεί να σχηματιστούν κατά την επεξεργασία ή το μαγείρεμα."]], [["Can you follow a loaf of bread?", "The shop knows its supplier, and the supplier keeps a record of where it sent the bread. Following the food step by step is called traceability."], ["Poți urmări drumul unei pâini?", "Magazinul știe de la cine a primit pâinea, iar furnizorul ține evidența livrărilor. Urmărirea drumului unui aliment, pas cu pas, se numește trasabilitate."], ["Možeš li pratiti put kruha?", "Trgovina zna od koga je primila kruh, a dobavljač vodi evidenciju o isporukama. Praćenje puta hrane korak po korak naziva se sljedivost."], ["Consegues seguir o percurso de um pão?", "A loja sabe quem lhe forneceu o pão e o fornecedor regista a quem o entregou. Seguir o caminho dos alimentos, passo a passo, chama-se rastreabilidade."], ["Μπορείς να ακολουθήσεις τη διαδρομή ενός ψωμιού;", "Το κατάστημα ξέρει ποιος του έδωσε το ψωμί και ο προμηθευτής κρατά αρχείο για τις παραδόσεις. Η παρακολούθηση της διαδρομής ενός τροφίμου λέγεται ιχνηλασιμότητα."]], [["Find an E number", "Look for an E number in an ingredient list. Beside it, you may see the additive’s job, such as “colour” or “preservative”."], ["Găsește un cod E", "Caută un cod E în lista ingredientelor. Lângă el poți găsi și rolul aditivului, de exemplu „colorant” sau „conservant”."], ["Pronađi E-broj", "Potraži E-broj na popisu sastojaka. Uz njega može pisati čemu aditiv služi, primjerice „bojilo” ili „konzervans”."], ["Encontra um número E", "Procura um número E na lista de ingredientes. Ao lado pode aparecer a função do aditivo, por exemplo «corante» ou «conservante»."], ["Βρες έναν αριθμό Ε", "Ψάξε για έναν αριθμό Ε στον κατάλογο συστατικών. Δίπλα του μπορεί να γράφει τη χρήση του πρόσθετου, όπως «χρωστική» ή «συντηρητικό»."]], [["What can inspectors check at the border?", "They can check documents, examine the food and sometimes take a small sample for laboratory testing."], ["Ce pot verifica inspectorii la frontieră?", "Pot verifica documentele, examina alimentele și uneori pot lua o cantitate mică din produs pentru analize de laborator."], ["Što inspektori mogu provjeriti na granici?", "Mogu pregledati dokumente i hranu te katkad uzeti mali uzorak za laboratorijsku analizu."], ["O que podem os inspetores verificar na fronteira?", "Podem verificar os documentos, examinar os alimentos e, por vezes, recolher uma pequena amostra para análise laboratorial."], ["Τι μπορούν να ελέγξουν οι επιθεωρητές στα σύνορα;", "Μπορούν να ελέγξουν τα έγγραφα και τα τρόφιμα και μερικές φορές να πάρουν ένα μικρό δείγμα για εργαστηριακή εξέταση."]], [["When was the fish frozen?", "On some products, such as unprocessed frozen fish, the label tells you the date of freezing."], ["Când a fost congelat peștele?", "Pe anumite produse, cum este peștele congelat neprelucrat, eticheta îți arată data la care a fost congelat produsul."], ["Kada je riba zamrznuta?", "Na nekim proizvodima, poput neprerađene zamrznute ribe, na oznaci piše datum zamrzavanja."], ["Quando foi congelado o peixe?", "Em alguns produtos, como o pescado congelado não transformado, o rótulo indica a data de congelação."], ["Πότε καταψύχθηκε το ψάρι;", "Σε ορισμένα προϊόντα, όπως τα μη επεξεργασμένα κατεψυγμένα ψάρια, η ετικέτα αναγράφει την ημερομηνία κατάψυξης."]], [["Can anything pass from a box into food?", "Tiny amounts of some substances can pass from packaging into food. EU rules set limits for plastic packaging and specify how it can be used."], ["Poate trece ceva din ambalaj în mâncare?", "Cantități foarte mici din unele substanțe pot trece din ambalaj în aliment. Pentru plastic, UE stabilește limite și reguli de utilizare."], ["Može li nešto prijeći iz ambalaže u hranu?", "Vrlo male količine nekih tvari mogu prijeći iz ambalaže u hranu. EU postavlja granice i pravila uporabe plastične ambalaže."], ["Pode passar alguma coisa da embalagem para o alimento?", "Quantidades muito pequenas de algumas substâncias podem passar da embalagem para os alimentos. A UE define limites e condições de utilização para embalagens de plástico."], ["Μπορεί κάτι να περάσει από τη συσκευασία στο φαγητό;", "Πολύ μικρές ποσότητες ορισμένων ουσιών μπορούν να περάσουν από τη συσκευασία στο τρόφιμο. Η ΕΕ ορίζει όρια και κανόνες χρήσης για τις πλαστικές συσκευασίες."]], [["Can you ask about allergens in a restaurant?", "Yes! Allergen information must be available even when the food is sold without packaging."], ["Poți întreba la restaurant despre alergeni?", "Da! Informațiile despre alergeni trebuie să fie disponibile și atunci când mâncarea se vinde fără ambalaj."], ["Možeš li u restoranu pitati za alergene?", "Da! Informacije o alergenima moraju biti dostupne i kada se hrana prodaje bez ambalaže."], ["Podes perguntar pelos alergénios num restaurante?", "Sim! A informação sobre alergénios tem de estar disponível mesmo quando os alimentos são vendidos sem embalagem."], ["Μπορείς να ρωτήσεις για αλλεργιογόνα σε ένα εστιατόριο;", "Ναι! Οι πληροφορίες για τα αλλεργιογόνα πρέπει να είναι διαθέσιμες και όταν τα τρόφιμα πωλούνται χωρίς συσκευασία."]], [["Can a food warning cross borders?", "Yes. The European rapid alert system, called RASFF, lets national authorities warn each other quickly about food risks."], ["Poate o alertă alimentară să treacă granița?", "Da. Prin sistemul european de alertă rapidă, numit RASFF, autoritățile din diferite țări se pot avertiza rapid despre riscurile alimentare."], ["Može li upozorenje o hrani prijeći granicu?", "Da. Europski sustav brzog uzbunjivanja, RASFF, pomaže tijelima u različitim zemljama da se brzo upozore na rizike povezane s hranom."], ["Pode um alerta alimentar atravessar fronteiras?", "Sim. O sistema europeu de alerta rápido, chamado RASFF, permite que as autoridades de diferentes países avisem rapidamente umas às outras sobre riscos alimentares."], ["Μπορεί μια ειδοποίηση για τρόφιμα να περάσει τα σύνορα;", "Ναι. Το ευρωπαϊκό σύστημα έγκαιρης προειδοποίησης, που λέγεται RASFF, βοηθά τις αρχές διαφορετικών χωρών να ενημερώνονται γρήγορα για κινδύνους στα τρόφιμα."]], [["Are all imported foods checked in the same way?", "Myth! Products with a higher risk can be checked more often and in more detail."], ["Toate alimentele importate sunt verificate la fel?", "Mit! Produsele cu risc mai mare pot fi verificate mai des și mai amănunțit."], ["Provjerava li se sva uvezena hrana na isti način?", "Mit! Proizvodi s većim rizikom mogu se provjeravati češće i detaljnije."], ["Todos os alimentos importados são controlados da mesma forma?", "Mito! Os produtos que apresentam maior risco podem ser controlados com maior frequência e em mais pormenor."], ["Ελέγχονται όλα τα εισαγόμενα τρόφιμα με τον ίδιο τρόπο;", "Μύθος! Τα προϊόντα με μεγαλύτερο κίνδυνο μπορούν να ελέγχονται πιο συχνά και πιο αναλυτικά."]], [["Find the storage instructions", "Look at a package. Can you find where to keep the food? See whether the instructions also say what to do after opening."], ["Găsește instrucțiunile de păstrare", "Caută pe ambalaj unde trebuie ținut alimentul. Verifică dacă scrie și cum se păstrează după deschidere."], ["Pronađi upute za čuvanje", "Pogledaj ambalažu. Možeš li pronaći gdje treba čuvati hranu? Provjeri piše li što učiniti nakon otvaranja."], ["Encontra as instruções de conservação", "Olha para a embalagem. Consegues descobrir onde guardar o alimento? Vê se também há instruções para depois de o abrir."], ["Βρες τις οδηγίες διατήρησης", "Κοίταξε τη συσκευασία. Βρες πού πρέπει να φυλάσσεται το τρόφιμο και δες αν υπάρχουν οδηγίες για μετά το άνοιγμα."]], [["What can some moulds leave behind?", "Some moulds make substances called mycotoxins. Laboratories can look for them in foods such as grains and nuts."], ["Ce pot lăsa în urmă unele mucegaiuri?", "Unele mucegaiuri produc substanțe numite micotoxine. Laboratoarele le pot căuta în alimente precum cerealele și nucile."], ["Što neke plijesni mogu ostaviti za sobom?", "Neke plijesni stvaraju tvari koje se zovu mikotoksini. Laboratoriji ih mogu tražiti u hrani poput žitarica i orašastih plodova."], ["O que podem alguns bolores deixar para trás?", "Alguns bolores produzem substâncias chamadas micotoxinas. Os laboratórios podem procurá-las em alimentos como cereais e frutos de casca rija."], ["Τι μπορούν να αφήσουν πίσω τους ορισμένες μούχλες;", "Ορισμένες μούχλες παράγουν ουσίες που λέγονται μυκοτοξίνες. Τα εργαστήρια μπορούν να τις αναζητήσουν σε τρόφιμα όπως τα δημητριακά και οι ξηροί καρποί."]], [["Do milk and fish have extra hygiene rules?", "Yes. Milk, fish, meat and eggs have extra hygiene rules, including for handling, storage and transport."], ["Laptele și peștele au reguli suplimentare de igienă?", "Da. Pentru lapte, pește, carne și ouă există reguli suplimentare de igienă, inclusiv pentru manipulare, păstrare și transport."], ["Vrijede li za mlijeko i ribu dodatna pravila higijene?", "Da. Za mlijeko, ribu, meso i jaja vrijede dodatna pravila, među ostalim za rukovanje, čuvanje i prijevoz."], ["O leite e o peixe têm regras adicionais de higiene?", "Sim. O leite, o peixe, a carne e os ovos têm regras adicionais de higiene, incluindo para o manuseamento, a conservação e o transporte."], ["Υπάρχουν επιπλέον κανόνες υγιεινής για το γάλα και το ψάρι;", "Ναι. Για το γάλα, τα ψάρια, το κρέας και τα αυγά ισχύουν επιπλέον κανόνες, μεταξύ άλλων για τον χειρισμό, την αποθήκευση και τη μεταφορά."]], [["What can an animal-feed label help us find?", "If a problem is found, labels and records can help inspectors find where the feed came from and where it was sent."], ["Ce ne ajută să aflăm eticheta furajelor?", "Dacă apare o problemă, eticheta și documentele îi ajută pe inspectori să afle de unde a venit hrana pentru animale și unde a fost trimisă."], ["Što nam može otkriti oznaka na hrani za životinje?", "Ako se otkrije problem, oznake i evidencija pomažu inspektorima utvrditi odakle je hrana za životinje došla i kamo je poslana."], ["O que ajuda a descobrir o rótulo de um alimento para animais?", "Se surgir um problema, o rótulo e os registos ajudam os inspetores a descobrir de onde veio o alimento para animais e para onde foi enviado."], ["Τι μας βοηθά να βρούμε η ετικέτα μιας ζωοτροφής;", "Αν βρεθεί πρόβλημα, η ετικέτα και τα αρχεία βοηθούν τους ελεγκτές να δουν από πού ήρθε η ζωοτροφή και πού στάλθηκε."]], [["The same box for cold salad and hot soup?", "Check what the container was made for. With plastic containers, the type of food and the temperature can matter."], ["Aceeași cutie pentru salată rece și supă fierbinte?", "Verifică pentru ce a fost conceput recipientul. În cazul celor din plastic, pot conta tipul alimentului și temperatura."], ["Ista posuda za hladnu salatu i vruću juhu?", "Provjeri za što je posuda namijenjena. Kod plastičnih posuda važni mogu biti vrsta hrane i temperatura."], ["A mesma caixa para salada fria e sopa quente?", "Verifica para que foi feito o recipiente. Nos recipientes de plástico, o tipo de alimento e a temperatura podem ser importantes."], ["Το ίδιο δοχείο για κρύα σαλάτα και ζεστή σούπα;", "Έλεγξε για ποια χρήση προορίζεται το δοχείο. Στα πλαστικά δοχεία μπορεί να έχει σημασία το είδος του φαγητού και η θερμοκρασία."]], [["Can an additive be used without a safety check?", "Myth! Before an additive is authorised, experts check whether it can be used safely in the foods and amounts proposed."], ["Poate fi folosit un aditiv fără o verificare de siguranță?", "Mit! Înainte de autorizare, experții analizează dacă aditivul poate fi folosit în siguranță în alimentele și în cantitățile propuse."], ["Može li se aditiv upotrebljavati bez provjere sigurnosti?", "Mit! Prije odobrenja stručnjaci provjeravaju može li se sigurno upotrebljavati u predloženoj hrani i količinama."], ["Pode usar-se um aditivo sem uma avaliação de segurança?", "Mito! Antes da autorização, especialistas avaliam se o aditivo pode ser usado com segurança nos alimentos e nas quantidades propostos."], ["Μπορεί να χρησιμοποιηθεί ένα πρόσθετο χωρίς έλεγχο ασφάλειας;", "Μύθος! Πριν εγκριθεί, οι ειδικοί εξετάζουν αν μπορεί να χρησιμοποιηθεί με ασφάλεια στα τρόφιμα και στις ποσότητες που προτείνονται."]], [["Can you be a food safety detective?", "Pick a packaged food for a festive meal. Find the date and what it means, any highlighted allergens and any storage instructions."], ["Poți fi detectivul siguranței alimentare?", "Alege un aliment ambalat pentru masa de sărbători. Găsește data și află ce înseamnă. Caută și alergenii evidențiați și instrucțiunile de păstrare, dacă apar."], ["Možeš li biti detektiv za sigurnost hrane?", "Odaberi pakiranu hranu za blagdanski stol. Pronađi datum i njegovo značenje, istaknute alergene i upute za čuvanje, ako su navedeni."], ["Consegues ser detetive da segurança alimentar?", "Escolhe um alimento embalado para uma refeição festiva. Procura a data e o seu significado, os alergénios destacados e as instruções de conservação, se existirem."], ["Μπορείς να γίνεις ντετέκτιβ ασφάλειας τροφίμων;", "Διάλεξε ένα συσκευασμένο τρόφιμο για το γιορτινό τραπέζι. Βρες την ημερομηνία και τι σημαίνει, τα αλλεργιογόνα που ξεχωρίζουν και τις οδηγίες διατήρησης, αν υπάρχουν."]]];
+const introQuiz = {
+  en: 'At the end of the calendar, take the quiz. Answer all 24 questions correctly to download your certificate in English.',
+  ro: 'La finalul calendarului, poți rezolva quizul. Răspunde corect la toate cele 24 de întrebări pentru a descărca diploma în engleză.',
+  hr: 'Na kraju kalendara riješi kviz. Točno odgovori na sva 24 pitanja i preuzmi diplomu na engleskom.',
+  pt: 'No final do calendário, faz o quiz. Responde corretamente às 24 perguntas para descarregares o teu diploma em inglês.',
+  el: 'Στο τέλος του ημερολογίου, κάνε το κουίζ. Απάντησε σωστά και στις 24 ερωτήσεις για να κατεβάσεις το δίπλωμά σου στα αγγλικά.'
+};
+const introSources = {
+  en: 'The information in this calendar comes from the European Union’s 2026 #EUFoodSafety campaign.',
+  ro: 'Informațiile din acest calendar au fost preluate din campania #EUFoodSafety 2026 a Uniunii Europene.',
+  hr: 'Informacije u ovom kalendaru preuzete su iz kampanje Europske unije #EUFoodSafety iz 2026. godine.',
+  pt: 'As informações deste calendário foram retiradas da campanha #EUFoodSafety 2026 da União Europeia.',
+  el: 'Οι πληροφορίες αυτού του ημερολογίου προέρχονται από την εκστρατεία #EUFoodSafety 2026 της Ευρωπαϊκής Ένωσης.'
+};
+const words = {
+en: ['Language','1–24 December','Food Safety Advent Calendar','Open any door to discover how food is kept safe, from the farm to your plate.','doors explored','About the 2026 EU campaign','In 2026, the European Commission’s #EUFoodSafety campaign, “Love it. Hate it. Trust it!”, explained how EU food safety rules protect consumers. The 24 discoveries are adapted from its nine factsheets on allergens, additives, contaminants, labelling, hygiene, traceability, animal feed, import checks and packaging.','Campaign overview','Official factsheets in English','This educational resource was created with the help of artificial intelligence, under the guidance of the teacher.','Day','Official source (PDF in English)','Previous','Next','Close','Explored',['Spot the clue!','Myth or fact?','Mini challenge','Did you know?','Solve the mystery!','Make a choice','Take a guess!','Final challenge']],
+ro: ['Limbă','1–24 decembrie','Calendarul de Advent al siguranței alimentare','Deschide orice fereastră și descoperă cum este protejată mâncarea, de la fermă până în farfurie.','ferestre descoperite','Despre campania UE din 2026','În 2026, campania #EUFoodSafety a Comisiei Europene, „Love it. Hate it. Trust it!”, a explicat cum protejează consumatorii regulile UE de siguranță alimentară. Cele 24 de descoperiri sunt adaptate din cele nouă fișe ale campaniei, despre alergeni, aditivi, contaminanți, etichetare, igienă, trasabilitate, furaje, controale la import și ambalaje.','Prezentarea campaniei','Fișele oficiale în engleză','Această resursă educațională a fost realizată cu ajutorul inteligenței artificiale, sub coordonarea profesorului.','Ziua','Sursa oficială (PDF în engleză)','Înapoi','Înainte','Închide','Descoperită',['Găsește indiciul!','Mit sau adevăr?','Mini-provocare','Știai că…?','Rezolvă misterul!','Alege răspunsul','Ghicește!','Provocarea finală']],
+hr: ['Jezik','1.–24. prosinca','Adventski kalendar sigurnosti hrane','Otvori bilo koji prozorčić i otkrij kako se čuva sigurnost hrane, od farme do tanjura.','otvorenih prozorčića','O kampanji EU-a iz 2026.','Kampanja Europske komisije #EUFoodSafety iz 2026., „Love it. Hate it. Trust it!”, objasnila je kako pravila EU-a o sigurnosti hrane štite potrošače. Ova 24 otkrića prilagođena su iz devet informativnih listova o alergenima, aditivima, kontaminantima, označavanju, higijeni, sljedivosti, hrani za životinje, uvoznim kontrolama i ambalaži.','O kampanji','Službeni informativni listovi na engleskom','Ovaj obrazovni materijal izrađen je uz pomoć umjetne inteligencije pod vodstvom nastavnika.','Dan','Službeni izvor (PDF na engleskom)','Prethodno','Sljedeće','Zatvori','Otvoreno',['Pronađi trag!','Mit ili činjenica?','Mali izazov','Jesi li znao/la?','Riješi zagonetku!','Odaberi odgovor','Pogodi!','Završni izazov']],
+pt: ['Idioma','1–24 de dezembro','Calendário do Advento da Segurança Alimentar','Abre qualquer janela e descobre como se mantém a segurança dos alimentos, da quinta ao prato.','janelas exploradas','Sobre a campanha da UE de 2026','Em 2026, a campanha #EUFoodSafety da Comissão Europeia, «Love it. Hate it. Trust it!», explicou como as regras da UE de segurança alimentar protegem os consumidores. As 24 descobertas foram adaptadas de nove fichas sobre alergénios, aditivos, contaminantes, rotulagem, higiene, rastreabilidade, alimentação animal, controlos à importação e embalagens.','Sobre a campanha','Fichas oficiais em inglês','Este recurso educativo foi criado com a ajuda da inteligência artificial, sob a orientação do professor.','Dia','Fonte oficial (PDF em inglês)','Anterior','Seguinte','Fechar','Explorada',['Descobre a pista!','Mito ou facto?','Pequeno desafio','Sabias que…?','Resolve o mistério!','Escolhe a resposta','Adivinha!','Desafio final']],
+el: ['Γλώσσα','1–24 Δεκεμβρίου','Χριστουγεννιάτικο ημερολόγιο ασφάλειας τροφίμων','Άνοιξε όποιο παράθυρο θέλεις και ανακάλυψε πώς διατηρούνται ασφαλή τα τρόφιμα, από το αγρόκτημα στο πιάτο.','παράθυρα που άνοιξες','Η εκστρατεία της ΕΕ για το 2026','Το 2026 η εκστρατεία #EUFoodSafety της Ευρωπαϊκής Επιτροπής, «Love it. Hate it. Trust it!», εξήγησε πώς οι κανόνες ασφάλειας τροφίμων της ΕΕ προστατεύουν τους καταναλωτές. Οι 24 ανακαλύψεις βασίζονται σε εννέα ενημερωτικά δελτία για τα αλλεργιογόνα, τα πρόσθετα, τους επιμολυντές, την επισήμανση, την υγιεινή, την ιχνηλασιμότητα, τις ζωοτροφές, τους ελέγχους εισαγωγών και τις συσκευασίες.','Παρουσίαση της εκστρατείας','Επίσημα ενημερωτικά δελτία στα αγγλικά','Αυτό το εκπαιδευτικό υλικό δημιουργήθηκε με τη βοήθεια της τεχνητής νοημοσύνης, υπό την καθοδήγηση του εκπαιδευτικού.','Ημέρα','Επίσημη πηγή (PDF στα αγγλικά)','Προηγούμενο','Επόμενο','Κλείσιμο','Άνοιξε',['Βρες το στοιχείο!','Μύθος ή αλήθεια;','Μικρή πρόκληση','Το ήξερες;','Λύσε το μυστήριο!','Διάλεξε απάντηση','Μάντεψε!','Τελική πρόκληση']]
+};
+const sheets = [
+['e7ebc668-fa20-4b48-b0e5-c5992614986d','allergens'],
+['3e91ed85-75d2-4dea-b6da-6acd9aa81d14','food-additives'],
+['4ecb724b-42a2-40c0-ba44-5ba8a90b1be9','food-contaminants'],
+['e878592e-fa8c-4482-8ecd-661dedacde91','food-labelling'],
+['ddb00f41-617b-4e92-9e75-9dd531721c20','food-hygiene'],
+['e6c2b8d0-7b4c-4b64-a08e-8b2d9572c08a','traceability'],
+['9d9d7cb6-945f-4da6-a534-b2abf1892601','feed-safety'],
+['68a3bbfa-f753-41f9-a3ef-2650870e6d16','import-controls'],
+['fcc6cda0-5fa6-46b6-882d-3de90ba232c2','food-packaging']
+];
+const sourceIds=[0,1,3,8,4,3,0,6,2,5,1,7,3,8,0,5,7,3,2,4,6,8,1,3];
+const types=[0,1,2,3,4,5,0,3,1,4,2,6,0,4,5,3,1,2,4,3,0,5,1,7];
+const icons=['🥛','🎨','🥣','🫙','🥖','📅','🌰','🐄','🌱','🍞','🔎','📦','🐟','🍱','🍽️','🔔','🚚','🧊','🔬','🥚','🏷️','🥣','🧪','🎄'];
+const languages=Object.keys(words);
+const byId=id=>document.getElementById(id);
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+const pref=read('earth-food-language','en');
+let lang=languages.includes(pref)?pref:'en';
+const visited=new Set((()=>{const value=read('earth-food-days',[]);return Array.isArray(value)?value.filter(n=>Number.isInteger(n)&&n>=0&&n<24):[]})());
+let active=0;
+let returnFocus=null;
+const grid=byId('grid');
+const dialog=document.querySelector('dialog');
+const buttons=days.map((_,index)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='door';
+  button.setAttribute('aria-haspopup','dialog');
+  button.innerHTML='<strong></strong><span class="symbol" aria-hidden="true"></span><span class="type"></span><span class="seen" aria-hidden="true"></span>';
+  button.querySelector('strong').textContent=String(index+1).padStart(2,'0');
+  button.querySelector('.symbol').textContent=icons[index];
+  button.addEventListener('click',()=>{returnFocus=button;showDay(index)});
+  grid.append(button);
+  return button;
+});
+function renderProgress(){
+  const t=words[lang];
+  buttons.forEach((button,index)=>{
+    const explored=visited.has(index);
+    button.querySelector('.seen').textContent=explored?'✓':'';
+    button.setAttribute('aria-label',t[10]+' '+(index+1)+' · '+t[16][types[index]]+(explored?' · '+t[15]:''));
+  });
+  byId('progress').textContent=visited.size+' / 24 '+t[4];
+}
+function showDay(index){
+  active=index;
+  visited.add(index);
+  save('earth-food-days',[...visited]);
+  renderProgress();
+  renderDay();
+  if(!dialog.open) dialog.showModal();
+  byId('close').focus();
+}
+function renderDay(){
+  const t=words[lang];
+  const [question,answer]=days[active][languages.indexOf(lang)];
+  const [uuid,file]=sheets[sourceIds[active]];
+  byId('dayLabel').textContent=t[10]+' '+(active+1)+' · '+t[16][types[active]];
+  byId('symbol').textContent=icons[active];
+  byId('question').textContent=question;
+  byId('answer').textContent=answer;
+  byId('source').textContent=t[11];
+  byId('source').href='https://food.ec.europa.eu/document/download/'+uuid+'_en?filename=campaign-26_factsheet_'+file+'.pdf';
+  byId('previous').textContent='← '+t[12];
+  byId('next').textContent=t[13]+' →';
+  byId('previous').disabled=active===0;
+  byId('next').disabled=active===days.length-1;
+  byId('close').setAttribute('aria-label',t[14]);
+}
+function fitHeroText(){
+  for(const id of ['heading','intro']){
+    const element=byId(id);
+    element.style.removeProperty('font-size');
+    if(id==='intro'&&getComputedStyle(element).whiteSpace==='normal') continue;
+    const range=document.createRange();
+    range.selectNodeContents(element);
+    const textWidth=range.getBoundingClientRect().width;
+    const available=element.clientWidth;
+    if(available<=0 || textWidth<=available) continue;
+    const size=parseFloat(getComputedStyle(element).fontSize);
+    let fitted=size*(available-2)/textWidth;
+    element.style.fontSize=fitted+'px';
+    const fittedWidth=range.getBoundingClientRect().width;
+    if(fittedWidth>available){
+      fitted=fitted*(available-2)/fittedWidth;
+      element.style.fontSize=fitted+'px';
+    }
+  }
+}
+const quizItems = [[["Why is “milk” in bold?", "To highlight an allergen", "To show the price", "To show the date", "To name the shop"], ["De ce este „lapte” scris cu litere îngroșate?", "Pentru a evidenția un alergen", "Pentru a arăta prețul", "Pentru a indica data", "Pentru a numi magazinul"], ["Zašto je „mlijeko” podebljano?", "Kako bi se istaknuo alergen", "Kako bi se prikazala cijena", "Kako bi se naveo datum", "Kako bi se navela trgovina"], ["Porque aparece «leite» a negrito?", "Para destacar um alergénio", "Para mostrar o preço", "Para indicar a data", "Para identificar a loja"], ["Γιατί το «γάλα» γράφεται με έντονα γράμματα;", "Για να ξεχωρίζει ένα αλλεργιογόνο", "Για να φαίνεται η τιμή", "Για να φαίνεται η ημερομηνία", "Για να φαίνεται το κατάστημα"]], [["Which additive changes the texture of food?", "A thickener", "A colouring", "A flavour enhancer", "A sweetener"], ["Ce aditiv schimbă textura alimentului?", "Un agent de îngroșare", "Un colorant", "Un potențiator de aromă", "Un îndulcitor"], ["Koji aditiv mijenja teksturu hrane?", "Zgušnjivač", "Bojilo", "Pojačivač okusa", "Sladilo"], ["Que aditivo altera a textura de um alimento?", "Um espessante", "Um corante", "Um intensificador de sabor", "Um edulcorante"], ["Ποιο πρόσθετο αλλάζει την υφή του τροφίμου;", "Ένα πηκτικό", "Μια χρωστική", "Ένα ενισχυτικό γεύσης", "Ένα γλυκαντικό"]], [["Which ingredient usually comes first on a label?", "The one used in the greatest amount by weight", "The one with the shortest name", "The most expensive one", "The one that gives the most colour"], ["Ce ingredient apare de obicei primul pe etichetă?", "Cel folosit în cantitatea cea mai mare, după greutate", "Cel cu numele cel mai scurt", "Cel mai scump", "Cel care dă cea mai multă culoare"], ["Koji je sastojak obično prvi na oznaci?", "Onaj kojeg je upotrijebljeno najviše prema masi", "Onaj s najkraćim nazivom", "Najskuplji", "Onaj koji daje najviše boje"], ["Que ingrediente costuma aparecer primeiro no rótulo?", "O utilizado em maior quantidade, em peso", "O que tem o nome mais curto", "O mais caro", "O que dá mais cor"], ["Ποιο συστατικό αναγράφεται συνήθως πρώτο;", "Αυτό που χρησιμοποιείται περισσότερο κατά βάρος", "Αυτό με το πιο σύντομο όνομα", "Το πιο ακριβό", "Αυτό που δίνει το περισσότερο χρώμα"]], [["Which materials must follow safety rules when used in contact with food?", "Glass, metal, paper and plastic", "Only glass", "Only paper and metal", "Only plastic"], ["Ce materiale respectă reguli de siguranță când intră în contact cu alimentele?", "Sticla, metalul, hârtia și plasticul", "Doar sticla", "Doar hârtia și metalul", "Doar plasticul"], ["Koji materijali moraju poštovati pravila sigurnosti u dodiru s hranom?", "Staklo, metal, papir i plastika", "Samo staklo", "Samo papir i metal", "Samo plastika"], ["Que materiais devem cumprir regras de segurança quando entram em contacto com alimentos?", "Vidro, metal, papel e plástico", "Só o vidro", "Só o papel e o metal", "Só o plástico"], ["Ποια υλικά πρέπει να τηρούν κανόνες ασφάλειας όταν έρχονται σε επαφή με τρόφιμα;", "Γυαλί, μέταλλο, χαρτί και πλαστικό", "Μόνο το γυαλί", "Μόνο το χαρτί και το μέταλλο", "Μόνο το πλαστικό"]], [["Which action helps keep food safe in a bakery?", "Cleaning the areas used to prepare food", "Making the price signs bigger", "Changing the shop window display", "Choosing a new logo"], ["Ce măsură ajută la siguranța alimentelor într-o brutărie?", "Curățarea spațiilor unde se prepară alimentele", "Mărirea etichetelor de preț", "Schimbarea vitrinei", "Alegerea unui logo nou"], ["Koja mjera pridonosi sigurnosti hrane u pekarnici?", "Čišćenje prostora za pripremu hrane", "Povećanje oznaka s cijenama", "Promjena izloga", "Odabir novog logotipa"], ["Que medida ajuda a manter os alimentos seguros numa padaria?", "Limpar os espaços de preparação dos alimentos", "Aumentar os cartazes com preços", "Mudar a montra", "Escolher um novo logótipo"], ["Ποια ενέργεια βοηθά στην ασφάλεια των τροφίμων σε έναν φούρνο;", "Ο καθαρισμός των χώρων προετοιμασίας", "Η αύξηση του μεγέθους των τιμών στις πινακίδες", "Η αλλαγή της βιτρίνας", "Η επιλογή νέου λογότυπου"]], [["Which date is about food safety?", "Use by", "Best before", "Date of freezing", "Date of manufacture"], ["Care mențiune indică data-limită de consum, legată de siguranță?", "A se consuma până la…", "A se consuma de preferință înainte de…", "Data congelării", "Data fabricației"], ["Koja se oznaka datuma odnosi na sigurnost hrane?", "Upotrijebiti do", "Najbolje upotrijebiti do", "Datum zamrzavanja", "Datum proizvodnje"], ["Que indicação de data diz respeito à segurança alimentar?", "Consumir até", "Consumir de preferência antes de", "Data de congelação", "Data de fabrico"], ["Ποια ένδειξη ημερομηνίας αφορά την ασφάλεια του τροφίμου;", "Ανάλωση έως", "Ανάλωση κατά προτίμηση πριν από", "Ημερομηνία κατάψυξης", "Ημερομηνία παραγωγής"]], [["What does “may contain nuts” warn about?", "Traces may be present by accident", "Nuts are the main ingredient", "The product is sold only in nut shops", "The wrapper is made from nuts"], ["Ce avertizează mențiunea „poate conține fructe cu coajă lemnoasă”?", "Pot exista urme ajunse accidental în produs", "Sunt ingredientul principal", "Produsul se vinde doar în magazine de nuci", "Ambalajul este făcut din nuci"], ["Na što upozorava izraz „može sadržavati orašaste plodove”?", "Mogu slučajno biti prisutni tragovi", "Orašasti plodovi glavni su sastojak", "Proizvod se prodaje samo u trgovinama orašastih plodova", "Ambalaža je od orašastih plodova"], ["Para que alerta a indicação «pode conter frutos de casca rija»?", "Podem estar presentes vestígios acidentais", "São o ingrediente principal", "O produto só é vendido em lojas de frutos de casca rija", "A embalagem é feita de frutos de casca rija"], ["Για τι προειδοποιεί η ένδειξη «μπορεί να περιέχει ξηρούς καρπούς»;", "Μπορεί να υπάρχουν ίχνη που βρέθηκαν εκεί κατά λάθος", "Είναι το κύριο συστατικό", "Το προϊόν πωλείται μόνο σε καταστήματα ξηρών καρπών", "Η συσκευασία είναι φτιαγμένη από ξηρούς καρπούς"]], [["Why is animal feed checked?", "Problems in feed can affect the food chain", "To change the colour of a package", "To choose the name of an animal", "To decide where to display food"], ["De ce se verifică hrana animalelor?", "Problemele din furaje pot afecta lanțul alimentar", "Pentru a schimba culoarea ambalajului", "Pentru a alege numele unui animal", "Pentru a decide unde se expun alimentele"], ["Zašto se provjerava hrana za životinje?", "Problemi u hrani za životinje mogu utjecati na prehrambeni lanac", "Kako bi se promijenila boja ambalaže", "Kako bi se odabralo ime životinje", "Kako bi se odredilo mjesto za izlaganje hrane"], ["Porque se controlam os alimentos para animais?", "Os problemas nesses alimentos podem afetar a cadeia alimentar", "Para mudar a cor da embalagem", "Para escolher o nome de um animal", "Para decidir onde expor os alimentos"], ["Γιατί ελέγχονται οι ζωοτροφές;", "Προβλήματα στις ζωοτροφές μπορούν να επηρεάσουν την τροφική αλυσίδα", "Για να αλλάξει το χρώμα της συσκευασίας", "Για να διαλέξουμε όνομα για ένα ζώο", "Για να αποφασίσουμε πού θα εκτεθούν τα τρόφιμα"]], [["How can contaminants get into food?", "Unintentionally, for example from soil or water", "Only by being added as flavourings", "Only when the label is printed", "Only when the price is changed"], ["Cum pot ajunge contaminanții în alimente?", "Neintenționat, de exemplu din sol sau apă", "Doar când sunt adăugați ca arome", "Doar când se tipărește eticheta", "Doar când se schimbă prețul"], ["Kako kontaminanti mogu dospjeti u hranu?", "Nenamjerno, primjerice iz tla ili vode", "Samo ako se dodaju kao arome", "Samo pri tiskanju oznake", "Samo pri promjeni cijene"], ["Como podem os contaminantes chegar aos alimentos?", "Sem intenção, por exemplo através do solo ou da água", "Só quando são acrescentados como aromas", "Só quando se imprime o rótulo", "Só quando se altera o preço"], ["Πώς μπορούν οι επιμολυντές να φτάσουν στα τρόφιμα;", "Χωρίς πρόθεση, για παράδειγμα από το έδαφος ή το νερό", "Μόνο όταν προστίθενται ως αρωματικές ύλες", "Μόνο όταν τυπώνεται η ετικέτα", "Μόνο όταν αλλάζει η τιμή"]], [["What helps a shop trace a loaf of bread?", "Records showing who supplied it", "The colour of the bread", "The number of shelves", "The size of the price sign"], ["Ce ajută magazinul să urmărească drumul pâinii?", "Documentele care arată cine a livrat-o", "Culoarea pâinii", "Numărul rafturilor", "Mărimea etichetei de preț"], ["Što trgovini pomaže pratiti put kruha?", "Evidencija o tome tko ga je isporučio", "Boja kruha", "Broj polica", "Veličina oznake s cijenom"], ["O que ajuda a loja a seguir o percurso de um pão?", "Registos que indicam quem o forneceu", "A cor do pão", "O número de prateleiras", "O tamanho do cartaz com o preço"], ["Τι βοηθά ένα κατάστημα να ακολουθήσει τη διαδρομή του ψωμιού;", "Τα αρχεία που δείχνουν ποιος το προμήθευσε", "Το χρώμα του ψωμιού", "Ο αριθμός των ραφιών", "Το μέγεθος της πινακίδας με την τιμή"]], [["What does an E number on an ingredient list identify?", "A food additive", "A product’s weight", "The day of delivery", "The country of origin"], ["Ce identifică un cod E din lista ingredientelor?", "Un aditiv alimentar", "Greutatea produsului", "Ziua livrării", "Țara de origine"], ["Što označava E-broj na popisu sastojaka?", "Prehrambeni aditiv", "Masu proizvoda", "Dan isporuke", "Zemlju podrijetla"], ["O que identifica um número E na lista de ingredientes?", "Um aditivo alimentar", "O peso do produto", "O dia da entrega", "O país de origem"], ["Τι προσδιορίζει ένας αριθμός Ε στον κατάλογο συστατικών;", "Ένα πρόσθετο τροφίμων", "Το βάρος του προϊόντος", "Την ημέρα παράδοσης", "Τη χώρα προέλευσης"]], [["Why might inspectors take a sample at the border?", "To test the product in a laboratory", "To make a new shop sign", "To choose the package colour", "To write an advertisement"], ["De ce pot lua inspectorii o probă la frontieră?", "Pentru a analiza produsul în laborator", "Pentru a face o firmă de magazin", "Pentru a alege culoarea ambalajului", "Pentru a scrie o reclamă"], ["Zašto inspektori na granici mogu uzeti uzorak?", "Kako bi ispitali proizvod u laboratoriju", "Kako bi izradili natpis za trgovinu", "Kako bi odabrali boju ambalaže", "Kako bi napisali oglas"], ["Porque podem os inspetores recolher uma amostra na fronteira?", "Para analisar o produto num laboratório", "Para fazer um letreiro para a loja", "Para escolher a cor da embalagem", "Para escrever um anúncio"], ["Γιατί μπορεί να πάρουν δείγμα οι επιθεωρητές στα σύνορα;", "Για να εξετάσουν το προϊόν στο εργαστήριο", "Για να φτιάξουν πινακίδα για το κατάστημα", "Για να διαλέξουν το χρώμα της συσκευασίας", "Για να γράψουν διαφήμιση"]], [["What does the freezing date tell you on a fish package?", "When the fish was frozen", "When the shop opens", "When the fish was cooked", "How cold the freezer is"], ["Ce arată data congelării de pe ambalajul peștelui?", "Când a fost congelat peștele", "Când se deschide magazinul", "Când a fost gătit peștele", "Ce temperatură are congelatorul"], ["Što označava datum zamrzavanja na pakiranju ribe?", "Kada je riba zamrznuta", "Kada se trgovina otvara", "Kada je riba skuhana", "Koja je temperatura zamrzivača"], ["O que indica a data de congelação na embalagem do peixe?", "Quando o peixe foi congelado", "Quando abre a loja", "Quando o peixe foi cozinhado", "Qual é a temperatura do congelador"], ["Τι δείχνει η ημερομηνία κατάψυξης στη συσκευασία του ψαριού;", "Πότε καταψύχθηκε το ψάρι", "Πότε ανοίγει το κατάστημα", "Πότε μαγειρεύτηκε το ψάρι", "Ποια είναι η θερμοκρασία του καταψύκτη"]], [["Why are there limits for substances in plastic food packaging?", "Small amounts can pass from the packaging into food", "So all packages have the same shape", "So the food weighs more", "So the wrapper always looks shiny"], ["De ce există limite pentru substanțele din ambalajele alimentare din plastic?", "Cantități mici pot trece din ambalaj în alimente", "Ca toate ambalajele să aibă aceeași formă", "Ca mâncarea să cântărească mai mult", "Ca ambalajul să fie întotdeauna lucios"], ["Zašto postoje ograničenja za tvari u plastičnoj ambalaži za hranu?", "Male količine mogu prijeći iz ambalaže u hranu", "Kako bi sva ambalaža bila istoga oblika", "Kako bi hrana bila teža", "Kako bi ambalaža uvijek bila sjajna"], ["Porque há limites para substâncias nas embalagens alimentares de plástico?", "Pequenas quantidades podem passar da embalagem para os alimentos", "Para que todas as embalagens tenham a mesma forma", "Para que os alimentos pesem mais", "Para que a embalagem tenha sempre brilho"], ["Γιατί υπάρχουν όρια για ουσίες σε πλαστικές συσκευασίες τροφίμων;", "Μικρές ποσότητες μπορεί να περάσουν από τη συσκευασία στα τρόφιμα", "Για να έχουν όλες οι συσκευασίες το ίδιο σχήμα", "Για να ζυγίζουν περισσότερο τα τρόφιμα", "Για να γυαλίζει πάντα το περιτύλιγμα"]], [["When must allergen information be available at a restaurant?", "Even when the food is served without packaging", "Only when the dish is served in a box", "Only when the dish has less than three ingredients", "Only when the dish is new on the menu"], ["Când trebuie să fie disponibile informațiile despre alergeni la restaurant?", "Și când mâncarea se servește fără ambalaj", "Doar când preparatul se servește în cutie", "Doar când preparatul are mai puțin de trei ingrediente", "Doar când preparatul este nou în meniu"], ["Kada informacije o alergenima moraju biti dostupne u restoranu?", "I kada se hrana poslužuje bez ambalaže", "Samo kada se jelo poslužuje u kutiji", "Samo kada jelo ima manje od tri sastojka", "Samo kada je jelo novo na jelovniku"], ["Quando deve estar disponível a informação sobre alergénios num restaurante?", "Mesmo quando os alimentos são servidos sem embalagem", "Só quando o prato é servido numa caixa", "Só quando tem menos de três ingredientes", "Só quando é novo na ementa"], ["Πότε πρέπει να είναι διαθέσιμες οι πληροφορίες για αλλεργιογόνα σε ένα εστιατόριο;", "Ακόμη και όταν το φαγητό σερβίρεται χωρίς συσκευασία", "Μόνο όταν το πιάτο σερβίρεται σε κουτί", "Μόνο όταν έχει λιγότερα από τρία συστατικά", "Μόνο όταν είναι νέο στο μενού"]], [["What helps countries share food safety alerts quickly?", "The RASFF network", "A recipe book", "A shopping list", "A price label"], ["Ce ajută țările să transmită rapid alertele alimentare?", "Rețeaua RASFF", "O carte de rețete", "O listă de cumpărături", "O etichetă de preț"], ["Što zemljama pomaže brzo razmjenjivati upozorenja o hrani?", "Mreža RASFF", "Kuharica", "Popis za kupnju", "Oznaka s cijenom"], ["O que ajuda os países a partilhar rapidamente alertas alimentares?", "A rede RASFF", "Um livro de receitas", "Uma lista de compras", "Uma etiqueta de preço"], ["Τι βοηθά τις χώρες να ανταλλάσσουν γρήγορα ειδοποιήσεις για τρόφιμα;", "Το δίκτυο RASFF", "Ένα βιβλίο συνταγών", "Μια λίστα αγορών", "Μια ετικέτα τιμής"]], [["Which imported products can be checked more often?", "Products with a higher safety risk", "Products in the brightest wrappers", "Products with the shortest names", "Products with the smallest labels"], ["Ce produse importate pot fi verificate mai des?", "Produsele cu risc mai mare pentru siguranță", "Produsele cu ambalajele cele mai colorate", "Produsele cu numele cele mai scurte", "Produsele cu etichetele cele mai mici"], ["Koji se uvezeni proizvodi mogu češće provjeravati?", "Proizvodi s većim rizikom za sigurnost", "Proizvodi u najšarenijoj ambalaži", "Proizvodi s najkraćim nazivima", "Proizvodi s najmanjim oznakama"], ["Que produtos importados podem ser controlados mais vezes?", "Os que apresentam maior risco para a segurança", "Os que têm as embalagens mais coloridas", "Os que têm os nomes mais curtos", "Os que têm os rótulos mais pequenos"], ["Ποια εισαγόμενα προϊόντα μπορεί να ελέγχονται πιο συχνά;", "Αυτά που έχουν μεγαλύτερο κίνδυνο για την ασφάλεια", "Αυτά με τις πιο πολύχρωμες συσκευασίες", "Αυτά με τα πιο σύντομα ονόματα", "Αυτά με τις πιο μικρές ετικέτες"]], [["Which instruction tells you how to store the food after opening?", "Keep refrigerated after opening", "Net weight 250 g", "Made in Portugal", "Contains milk"], ["Care indicație îți spune cum să păstrezi produsul după deschidere?", "A se păstra la frigider după deschidere", "Cantitate netă 250 g", "Fabricat în Portugalia", "Conține lapte"], ["Koja uputa govori kako čuvati hranu nakon otvaranja?", "Nakon otvaranja čuvati u hladnjaku", "Neto količina 250 g", "Proizvedeno u Portugalu", "Sadrži mlijeko"], ["Que indicação diz como conservar o alimento depois de abrir a embalagem?", "Conservar no frigorífico após a abertura", "Quantidade líquida 250 g", "Fabricado em Portugal", "Contém leite"], ["Ποια οδηγία λέει πώς να φυλάξεις το τρόφιμο μετά το άνοιγμα;", "Φυλάσσεται στο ψυγείο μετά το άνοιγμα", "Καθαρό βάρος 250 g", "Παρασκευάζεται στην Πορτογαλία", "Περιέχει γάλα"]], [["What can some moulds produce in food?", "Mycotoxins", "Additive codes", "Allergen labels", "Freezing dates"], ["Ce pot produce unele mucegaiuri în alimente?", "Micotoxine", "Coduri pentru aditivi", "Etichete pentru alergeni", "Date de congelare"], ["Što neke plijesni mogu proizvesti u hrani?", "Mikotoksine", "Oznake aditiva", "Oznake alergena", "Datume zamrzavanja"], ["O que podem produzir alguns bolores nos alimentos?", "Micotoxinas", "Códigos de aditivos", "Rótulos de alergénios", "Datas de congelação"], ["Τι μπορούν να παράγουν ορισμένες μούχλες στα τρόφιμα;", "Μυκοτοξίνες", "Κωδικούς πρόσθετων", "Ετικέτες αλλεργιογόνων", "Ημερομηνίες κατάψυξης"]], [["Which foods have extra hygiene requirements?", "Milk, meat, fish and eggs", "Salt and sugar", "Tea and coffee", "Dried herbs and spices"], ["Pentru ce alimente există reguli suplimentare de igienă?", "Lapte, carne, pește și ouă", "Sare și zahăr", "Ceai și cafea", "Ierburi uscate și condimente"], ["Za koju hranu vrijede dodatna higijenska pravila?", "Mlijeko, meso, riba i jaja", "Sol i šećer", "Čaj i kava", "Sušeno bilje i začini"], ["Que alimentos têm requisitos adicionais de higiene?", "Leite, carne, peixe e ovos", "Sal e açúcar", "Chá e café", "Ervas secas e especiarias"], ["Για ποια τρόφιμα ισχύουν επιπλέον κανόνες υγιεινής;", "Γάλα, κρέας, ψάρια και αυγά", "Αλάτι και ζάχαρη", "Τσάι και καφέ", "Αποξηραμένα βότανα και μπαχαρικά"]], [["What can records help inspectors find if there is a problem with animal feed?", "Where the feed came from and where it went", "The animals’ names", "The colour of the farm buildings", "The opening hours of nearby shops"], ["Ce pot afla inspectorii din documente dacă apare o problemă cu furajele?", "De unde au venit furajele și unde au ajuns", "Numele animalelor", "Culoarea clădirilor fermei", "Programul magazinelor din apropiere"], ["Što inspektori mogu saznati iz evidencije ako postoji problem s hranom za životinje?", "Odakle je hrana došla i kamo je otišla", "Imena životinja", "Boju zgrada na farmi", "Radno vrijeme obližnjih trgovina"], ["O que podem os inspetores descobrir pelos registos se houver um problema com os alimentos para animais?", "De onde vieram e para onde foram", "Os nomes dos animais", "A cor dos edifícios da quinta", "O horário das lojas próximas"], ["Τι μπορούν να μάθουν οι ελεγκτές από τα αρχεία αν υπάρχει πρόβλημα με τις ζωοτροφές;", "Από πού ήρθαν και πού στάλθηκαν", "Τα ονόματα των ζώων", "Το χρώμα των κτιρίων του αγροκτήματος", "Το ωράριο των κοντινών καταστημάτων"]], [["What should you check before putting hot soup in a plastic box?", "Whether it is intended for hot food", "Whether the box matches the spoon", "Whether the lid is your favourite colour", "Whether the box is bigger than your plate"], ["Ce verifici înainte să pui supă fierbinte într-o cutie de plastic?", "Dacă recipientul este destinat alimentelor fierbinți", "Dacă se asortează cu lingura", "Dacă capacul are culoarea ta preferată", "Dacă este mai mare decât farfuria"], ["Što provjeravaš prije nego što uliješ vruću juhu u plastičnu posudu?", "Je li posuda namijenjena vrućoj hrani", "Slaže li se posuda sa žlicom", "Je li poklopac tvoje omiljene boje", "Je li posuda veća od tanjura"], ["O que deves verificar antes de pôr sopa quente numa caixa de plástico?", "Se a caixa se destina a alimentos quentes", "Se a caixa combina com a colher", "Se a tampa tem a tua cor preferida", "Se a caixa é maior do que o prato"], ["Τι ελέγχεις πριν βάλεις ζεστή σούπα σε πλαστικό δοχείο;", "Αν το δοχείο προορίζεται για ζεστά τρόφιμα", "Αν το δοχείο ταιριάζει με το κουτάλι", "Αν το καπάκι έχει το αγαπημένο σου χρώμα", "Αν το δοχείο είναι μεγαλύτερο από το πιάτο"]], [["What do experts assess before an additive is authorised?", "Whether the proposed uses and amounts are safe", "Whether the name looks good on a poster", "Whether the package can be stacked neatly", "Whether it is sold in many shops"], ["Ce analizează experții înainte de autorizarea unui aditiv?", "Dacă utilizările și cantitățile propuse sunt sigure", "Dacă numele arată bine pe un afiș", "Dacă ambalajul se poate stivui ușor", "Dacă se vinde în multe magazine"], ["Što stručnjaci procjenjuju prije odobrenja aditiva?", "Jesu li predložene uporabe i količine sigurne", "Izgleda li naziv dobro na plakatu", "Može li se ambalaža uredno slagati", "Prodaje li se u mnogo trgovina"], ["O que avaliam os especialistas antes de autorizar um aditivo?", "Se as utilizações e quantidades propostas são seguras", "Se o nome fica bem num cartaz", "Se é fácil empilhar as embalagens", "Se é vendido em muitas lojas"], ["Τι εξετάζουν οι ειδικοί πριν εγκρίνουν ένα πρόσθετο;", "Αν οι προτεινόμενες χρήσεις και ποσότητες είναι ασφαλείς", "Αν το όνομα φαίνεται ωραίο σε μια αφίσα", "Αν οι συσκευασίες στοιβάζονται εύκολα", "Αν πωλείται σε πολλά καταστήματα"]], [["Which three clues are most useful for a food safety detective?", "The date, allergens and storage instructions", "The logo, colours and price", "The font, advertising slogan and barcode size", "The shape, wrapper design and shop name"], ["Care sunt cele trei indicii utile unui detectiv al siguranței alimentare?", "Data, alergenii și instrucțiunile de păstrare", "Logoul, culorile și prețul", "Fontul, sloganul și mărimea codului de bare", "Forma, aspectul ambalajului și numele magazinului"], ["Koja su tri traga najkorisnija detektivu za sigurnost hrane?", "Datum, alergeni i upute za čuvanje", "Logotip, boje i cijena", "Font, reklamni slogan i veličina crtičnog koda", "Oblik, dizajn ambalaže i naziv trgovine"], ["Que três pistas são mais úteis para um detetive da segurança alimentar?", "A data, os alergénios e as instruções de conservação", "O logótipo, as cores e o preço", "O tipo de letra, o slogan e o tamanho do código de barras", "A forma, o desenho da embalagem e o nome da loja"], ["Ποια τρία στοιχεία είναι πιο χρήσιμα για έναν ντετέκτιβ ασφάλειας τροφίμων;", "Η ημερομηνία, τα αλλεργιογόνα και οι οδηγίες διατήρησης", "Το λογότυπο, τα χρώματα και η τιμή", "Η γραμματοσειρά, το σλόγκαν και το μέγεθος του γραμμωτού κώδικα", "Το σχήμα, το σχέδιο της συσκευασίας και το όνομα του καταστήματος"]]];
+const quizWords = {
+ en:['Food Safety Quiz','Choose one answer for each day. You can retry missed questions.','Start quiz','Continue quiz','Question','correct','Correct!','Try this question again in the next round.','Next question','Retry missed questions','Well done! You answered all 24 questions correctly.','Name for the certificate','Download certificate (PDF)','Choose an answer','Check answer','Day','The certificate could not be downloaded. Please try again.'],
+ ro:['Quiz de siguranță alimentară','Alege câte un răspuns pentru fiecare zi. Poți relua întrebările greșite.','Începe testul','Continuă testul','Întrebarea','corecte','Corect!','Vei putea relua această întrebare în runda următoare.','Întrebarea următoare','Reia întrebările greșite','Felicitări! Ai răspuns corect la toate cele 24 de întrebări.','Numele pentru diplomă','Descarcă diploma (PDF)','Alege un răspuns','Verifică răspunsul','Ziua','Diploma nu a putut fi descărcată. Încearcă din nou.'],
+ hr:['Kviz o sigurnosti hrane','Odaberi jedan odgovor za svaki dan. Možeš ponoviti pitanja na koja nisi točno odgovorio/la.','Pokreni kviz','Nastavi kviz','Pitanje','točnih','Točno!','Ovo pitanje možeš ponoviti u sljedećem krugu.','Sljedeće pitanje','Ponovi netočno odgovorena pitanja','Bravo! Točno si odgovorio/la na sva 24 pitanja.','Ime za diplomu','Preuzmi diplomu (PDF)','Odaberi odgovor','Provjeri odgovor','Dan','Diplomu nije bilo moguće preuzeti. Pokušaj ponovno.'],
+ pt:['Quiz de segurança alimentar','Escolhe uma resposta para cada dia. Podes voltar às perguntas em que erraste.','Iniciar o quiz','Continuar o quiz','Pergunta','certas','Correto!','Podes voltar a esta pergunta na próxima ronda.','Pergunta seguinte','Repetir as perguntas em que erraste','Parabéns! Respondeste corretamente às 24 perguntas.','Nome para o diploma','Descarregar o diploma (PDF)','Escolhe uma resposta','Verificar a resposta','Dia','Não foi possível descarregar o diploma. Tenta novamente.'],
+ el:['Κουίζ ασφάλειας τροφίμων','Διάλεξε μία απάντηση για κάθε ημέρα. Μπορείς να ξαναδοκιμάσεις τις ερωτήσεις που απάντησες λάθος.','Έναρξη κουίζ','Συνέχεια κουίζ','Ερώτηση','σωστές','Σωστά!','Θα ξαναδείς αυτή την ερώτηση στον επόμενο γύρο.','Επόμενη ερώτηση','Επανάληψη λανθασμένων απαντήσεων','Μπράβο! Απάντησες σωστά και στις 24 ερωτήσεις.','Όνομα για το δίπλωμα','Λήψη διπλώματος (PDF)','Διάλεξε μία απάντηση','Έλεγχος απάντησης','Ημέρα','Δεν ήταν δυνατή η λήψη του διπλώματος. Δοκίμασε ξανά.']
+};
+const certificatePrintWords={
+  en:'Print or save as PDF',
+  ro:'Imprimă sau salvează ca PDF',
+  hr:'Ispiši ili spremi kao PDF',
+  pt:'Imprimir ou guardar como PDF',
+  el:'Εκτύπωση ή αποθήκευση ως PDF'
+};
+const quizReturnWords={en:'← Back to the calendar',ro:'← Înapoi la calendar',hr:'← Povratak na kalendar',pt:'← Voltar ao calendário',el:'← Επιστροφή στο ημερολόγιο'};
+const quizFinish={en:'View certificate',ro:'Vezi diploma',hr:'Prikaži diplomu',pt:'Ver diploma',el:'Προβολή διπλώματος'};
+const quizTotal=quizItems.length;
+const quizSaved=read('earth-food-quiz-v1',[]);
+const solved=new Set(Array.isArray(quizSaved)?quizSaved.filter(i=>Number.isInteger(i)&&i>=0&&i<quizTotal):[]);
+const unsolved=()=>quizItems.map((_,i)=>i).filter(i=>!solved.has(i));
+let queue=[], cursor=0, choice=null, verdict=null, playing=false, resetPending=false;
+const quizResetWords={
+  en:['Start a new attempt','Start over? This removes the current quiz score and certificate from this device.','Cancel','Start again'],
+  ro:['Începe o încercare nouă','Începi de la zero? Punctajul actual și diploma generată vor fi șterse din aplicație pe acest dispozitiv.','Anulează','Începe din nou'],
+  hr:['Započni novi pokušaj','Početi ispočetka? Trenutačni rezultat i izrađena diploma bit će uklonjeni iz aplikacije na ovom uređaju.','Odustani','Počni ispočetka'],
+  pt:['Começar uma nova tentativa','Queres começar de novo? O resultado atual e o diploma gerado serão removidos da aplicação neste dispositivo.','Cancelar','Começar de novo'],
+  el:['Έναρξη νέας προσπάθειας','Θέλεις να ξεκινήσεις από την αρχή; Η τρέχουσα βαθμολογία και το δίπλωμα θα διαγραφούν από την εφαρμογή σε αυτή τη συσκευή.','Ακύρωση','Νέα προσπάθεια']
+};
+// Six questions per correct position, with the same order in every language.
+const correctPositions=[2,0,3,1,0,2,1,3,1,0,2,3,2,1,3,0,3,2,0,1,2,3,1,0];
+function choiceOrder(index){
+  const order=[1,2,3];
+  order.sort((a,b)=>((index*17+a*29+11)%47)-((index*17+b*29+11)%47));
+  order.splice(correctPositions[index],0,0);
+  return order;
+}
+function renderQuiz(){
+  const t=quizWords[lang];
+  byId('quizLink').textContent=t[0];
+  byId('quizReturn').textContent=quizReturnWords[lang];
+  byId('quizTitle').textContent=t[0];
+  const [resetLabel,resetPrompt,resetCancel,resetConfirm]=quizResetWords[lang];
+  byId('quizReset').textContent=resetLabel;
+  byId('quizReset').hidden=!playing&&solved.size===0;
+  byId('quizReset').setAttribute('aria-expanded',String(resetPending));
+  byId('quizResetPanel').hidden=!resetPending;
+  byId('quizResetPrompt').textContent=resetPrompt;
+  byId('quizResetCancel').textContent=resetCancel;
+  byId('quizResetConfirm').textContent=resetConfirm;
+  byId('quizIntro').textContent=t[1];
+  byId('quizProgress').textContent=solved.size+' / '+quizTotal+' '+t[5];
+  const done=solved.size===quizTotal && verdict===null;
+  byId('quizStart').hidden=playing||done;
+  byId('quizStart').textContent=solved.size?t[3]:t[2];
+  byId('quizQuestion').hidden=!playing||done;
+  byId('certificate').hidden=!done;
+  byId('quizSuccess').textContent=t[10];
+  byId('certificateLabel').textContent=t[11];
+  byId('certificateDownload').textContent=t[12];
+  byId('certificatePdfLink').textContent=t[12];
+  byId('certificatePrint').textContent=certificatePrintWords[lang];
+  if(!playing||done) return;
+  const index=queue[cursor];
+  const [question,...answers]=quizItems[index][languages.indexOf(lang)];
+  byId('quizDay').textContent=t[4]+' '+(cursor+1)+' / '+queue.length+' · '+t[15]+' '+(index+1);
+  byId('quizPrompt').textContent=question;
+  const options=byId('quizOptions');
+  options.replaceChildren();
+  for(const id of choiceOrder(index)){
+    const label=document.createElement('label');
+    const input=document.createElement('input');
+    input.type='radio';
+    input.name='food-answer';
+    input.value=String(id);
+    input.checked=choice===id;
+    input.disabled=verdict!==null;
+    input.addEventListener('change',()=>{
+      choice=id;
+      byId('quizCheck').disabled=false;
+    });
+    const span=document.createElement('span');
+    span.textContent=answers[id];
+    label.append(input,span);
+    options.append(label);
+  }
+  byId('quizCheck').hidden=verdict!==null;
+  byId('quizCheck').disabled=choice===null;
+  byId('quizCheck').textContent=t[14];
+  byId('quizNext').hidden=verdict===null;
+  byId('quizNext').textContent=cursor+1<queue.length?t[8]:solved.size===quizTotal?quizFinish[lang]:t[9];
+  byId('quizFeedback').textContent=verdict===null?'':verdict?t[6]:t[7];
+}
+function startQuizRound(){
+  queue=unsolved();
+  cursor=0;
+  choice=null;
+  verdict=null;
+  playing=queue.length>0;
+  renderQuiz();
+  if(playing) byId('quizPrompt').focus();
+}
+byId('quizStart').addEventListener('click',startQuizRound);
+byId('quizLink').addEventListener('click',event=>{
+  event.preventDefault();
+  byId('foodQuiz').hidden=false;
+  byId('calendarView').hidden=true;
+  byId('campaignView').hidden=true;
+  if(!playing && solved.size<quizTotal) startQuizRound();
+  byId('quizTitle').focus();
+});
+byId('quizReturn').addEventListener('click',()=>{
+  setResetConfirmation(false);
+  byId('foodQuiz').hidden=true;
+  byId('calendarView').hidden=false;
+  byId('campaignView').hidden=false;
+  fitHeroText();
+  byId('quizLink').focus();
+});
+byId('quizCheck').addEventListener('click',()=>{
+  if(!playing||choice===null||verdict!==null) return;
+  verdict=choice===0;
+  if(verdict){
+    solved.add(queue[cursor]);
+    save('earth-food-quiz-v1',[...solved]);
+  }
+  renderQuiz();
+  byId('quizNext').focus();
+});
+byId('quizNext').addEventListener('click',()=>{
+  if(!playing||verdict===null) return;
+  if(solved.size===quizTotal){
+    verdict=null;
+    playing=false;
+    renderQuiz();
+    byId('certificateName').focus();
+  }else if(cursor+1===queue.length){
+    startQuizRound();
+  }else{
+    cursor++;
+    choice=null;
+    verdict=null;
+    renderQuiz();
+    byId('quizPrompt').focus();
+  }
+});
+function drawCertificate(name){
+  const canvas=document.createElement('canvas');
+  canvas.width=1754;
+  canvas.height=1240;
+  const ctx=canvas.getContext('2d');
+  const center=canvas.width/2;
+  ctx.fillStyle='#fff9eb';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.strokeStyle='#123e35';
+  ctx.lineWidth=16;
+  ctx.strokeRect(32,32,1690,1176);
+  ctx.strokeStyle='#b78735';
+  ctx.lineWidth=3;
+  ctx.strokeRect(58,58,1638,1124);
+  const logoLeft=document.querySelector('.logo-twin');
+  const logoRight=document.querySelector('.logo-project');
+  if(logoLeft.naturalWidth) ctx.drawImage(logoLeft,100,100,242,242*logoLeft.naturalHeight/logoLeft.naturalWidth);
+  if(logoRight.naturalWidth) ctx.drawImage(logoRight,1510,92,140,140*logoRight.naturalHeight/logoRight.naturalWidth);
+  ctx.textAlign='center';
+  ctx.fillStyle='#123e35';
+  ctx.font='700 38px Georgia, serif';
+  ctx.fillText('Earth is our home 3 (2026–2027)',center,174);
+  ctx.font='700 86px Georgia, serif';
+  ctx.fillText('Certificate of Achievement',center,344);
+  ctx.fillStyle='#4a635c';
+  ctx.font='34px sans-serif';
+  ctx.fillText('This certificate is awarded to',center,466);
+  ctx.fillStyle='#123e35';
+  ctx.font='700 72px Georgia, serif';
+  ctx.fillText(name,center,585,1430);
+  ctx.fillStyle='#4a635c';
+  ctx.font='34px sans-serif';
+  ctx.fillText('for completing the Food Safety Advent Calendar Quiz',center,711);
+  ctx.fillText('with a perfect score of 24 out of 24 (100%).',center,771);
+  ctx.fillStyle='#123e35';
+  ctx.font='700 30px sans-serif';
+  const date=new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeStyle:'short'}).format(new Date());
+  ctx.fillText('Issued on '+date,center,971);
+  ctx.font='26px sans-serif';
+  ctx.fillText('eTwinning · Food Safety Advent Calendar',center,1040);
+  return canvas;
+}
+function certificatePdf(canvas){
+  const jpg=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.94).split(',')[1]),c=>c.charCodeAt(0));
+  const encode=new TextEncoder();
+  const chunks=[];
+  const offsets=[0];
+  let size=0;
+  function add(data){
+    const bytes=typeof data==='string'?encode.encode(data):data;
+    chunks.push(bytes);
+    size+=bytes.length;
+  }
+  function object(id,body,stream){
+    offsets[id]=size;
+    add(id+' 0 obj\n'+body);
+    if(stream){add('\nstream\n');add(stream);add('\nendstream')}
+    add('\nendobj\n');
+  }
+  add('%PDF-1.4\n');
+  object(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  object(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  object(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+  object(4,'<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>',jpg);
+  const content='q\n841.89 0 0 595.28 0 0 cm\n/Im0 Do\nQ';
+  object(5,'<< /Length '+content.length+' >>',content);
+  const xref=size;
+  add('xref\n0 6\n0000000000 65535 f \n');
+  for(const offset of offsets.slice(1)) add(String(offset).padStart(10,'0')+' 00000 n \n');
+  add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  return new Blob(chunks,{type:'application/pdf'});
+}
+function setResetConfirmation(open){
+  resetPending=open;
+  byId('quizResetPanel').hidden=!open;
+  byId('quizReset').setAttribute('aria-expanded',String(open));
+}
+byId('quizReset').addEventListener('click',()=>{
+  setResetConfirmation(true);
+  byId('quizResetCancel').focus();
+});
+byId('quizResetCancel').addEventListener('click',()=>{
+  setResetConfirmation(false);
+  byId('quizReset').focus();
+});
+byId('quizResetConfirm').addEventListener('click',()=>{
+  if(!resetPending) return;
+  setResetConfirmation(false);
+  solved.clear();
+  save('earth-food-quiz-v1',[]);
+  clearCertificateFile();
+  byId('certificateName').value='';
+  byId('certificatePreview').removeAttribute('src');
+  byId('certificateResult').hidden=true;
+  byId('certificateError').textContent='';
+  startQuizRound();
+});
+let certificateUrl=null;
+function clearCertificateFile(){
+  if(certificateUrl) URL.revokeObjectURL(certificateUrl);
+  certificateUrl=null;
+  byId('certificatePdfLink').removeAttribute('href');
+}
+byId('certificateName').addEventListener('input',()=>{
+  clearCertificateFile();
+  byId('certificateResult').hidden=true;
+  byId('certificateError').textContent='';
+});
+byId('certificatePrint').addEventListener('click',()=>{
+  if(solved.size===quizTotal&&!byId('certificateResult').hidden) window.print();
+});
+byId('certificate').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(solved.size!==quizTotal) return;
+  const nameInput=byId('certificateName');
+  const name=nameInput.value.trim();
+  if(!name){nameInput.value='';nameInput.reportValidity();return}
+  clearCertificateFile();
+  const result=byId('certificateResult');
+  const link=byId('certificatePdfLink');
+  result.hidden=true;
+  byId('certificateError').textContent='';
+  try{
+    const canvas=drawCertificate(name);
+    byId('certificatePreview').src=canvas.toDataURL('image/png');
+    result.hidden=false;
+    certificateUrl=URL.createObjectURL(certificatePdf(canvas));
+    link.href=certificateUrl;
+    link.hidden=false;
+    link.click();
+  }catch{
+    link.hidden=!certificateUrl;
+    byId('certificateError').textContent=quizWords[lang][16];
+  }
+});
+
+function renderLanguage(){
+  const t=words[lang];
+  document.documentElement.lang=lang;
+  byId("introSource").textContent=introSources[lang];
+  byId("introQuiz").textContent=introQuiz[lang];
+  document.title=t[2]+' · Earth is our home 3';
+  byId('language').value=lang;
+  ['languageLabel','date','heading','intro',null,'campaignHeading','campaignText','overview','resources','credit'].forEach((id,index)=>{
+    if(id) byId(id).textContent=t[index];
+  });
+  buttons.forEach((button,index)=>button.querySelector('.type').textContent=t[16][types[index]]);
+  renderProgress();
+  fitHeroText();
+  renderQuiz();
+  if(dialog.open) renderDay();
+}
+byId('language').addEventListener('change',event=>{lang=event.target.value;save('earth-food-language',lang);renderLanguage()});
+byId('close').addEventListener('click',()=>dialog.close());
+byId('previous').addEventListener('click',()=>{if(active>0)showDay(active-1)});
+byId('next').addEventListener('click',()=>{if(active<days.length-1)showDay(active+1)});
+dialog.addEventListener('close',()=>returnFocus?.focus());
+renderLanguage();
+window.addEventListener('resize',fitHeroText);
+document.fonts?.ready.then(fitHeroText);
+</script>
+</body>
+</html>
